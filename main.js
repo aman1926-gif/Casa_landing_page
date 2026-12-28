@@ -10,6 +10,17 @@
    8. Enquiry form: checks and sending
    ============================================================= */
 
+/* -----------------------------------------------------------
+   0. TRACKING (Google Tag Manager dataLayer)
+   Sends events GTM can use as triggers. Never sends names,
+   phone numbers or emails – Google Analytics does not allow
+   personal details.
+   ----------------------------------------------------------- */
+window.dataLayer = window.dataLayer || [];
+function casaTrack(eventName, params) {
+  window.dataLayer.push(Object.assign({ event: eventName }, params || {}));
+}
+
 (function () {
   "use strict";
 
@@ -177,8 +188,29 @@
     emiLoan.textContent = "Loan amount: " + rupees.format(Math.round(loan));
   }
 
+  // Tell GTM once the visitor stops changing the numbers (1.5 s pause)
+  let emiTimer = null;
+  function trackEMI() {
+    clearTimeout(emiTimer);
+    emiTimer = setTimeout(() => {
+      const price = Number(emiFields[0].value) || 0;
+      const downPct = Math.min(Math.max(Number(emiFields[1].value) || 0, 0), 90);
+      casaTrack("emi_calculate", {
+        property_price: price,
+        down_payment_percent: downPct,
+        loan_amount: Math.round(price * (1 - downPct / 100)),
+        interest_rate: Number(emiFields[2].value) || 0,
+        tenure_years: Number(emiFields[3].value) || 0,
+        emi_amount: Number(emiValue.textContent.replace(/[^0-9]/g, "")) || 0,
+      });
+    }, 1500);
+  }
+
   if (emiFields.every(Boolean)) {
-    emiFields.forEach((field) => field.addEventListener("input", updateEMI));
+    emiFields.forEach((field) => {
+      field.addEventListener("input", updateEMI);
+      field.addEventListener("input", trackEMI);
+    });
     updateEMI();
   }
 
@@ -300,6 +332,7 @@
         const result = await response.json().catch(() => ({}));
         if (!response.ok || result.success !== true) throw new Error(result.message || "Request failed");
 
+        casaTrack("form_submit", { form_name: "contact", interested_in: data.interested_in || "not selected" });
         form.reset();
         showStatus("success", "Thank you, " + name + ". Our team will call you back shortly.");
       } catch (error) {
@@ -312,6 +345,7 @@
     }
 
     // 2b. Otherwise: open WhatsApp with the details filled in
+    casaTrack("form_submit", { form_name: "contact_whatsapp", interested_in: data.interested_in || "not selected" });
     window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(buildMessage(data)), "_blank", "noopener");
     showStatus("success", "Thank you, " + name + ". WhatsApp has opened with your details – please press <strong>Send</strong> to reach our team, or call " + SALES_PHONE + ".");
   });
@@ -457,6 +491,8 @@
       if (!response.ok || result.success !== true) throw new Error(result.message || "Request failed");
 
       // Details reached the inbox – now give the brochure
+      casaTrack("form_submit", { form_name: "brochure", interested_in: config === "-" ? "not selected" : config });
+      casaTrack("brochure_download", { file_name: "Casa-Dreamville-Brochure.pdf" });
       startDownload();
       form.reset();
       showStatus(
@@ -486,6 +522,16 @@
   const player = document.getElementById("teaserPlayer");
   const thumbs = document.querySelectorAll(".video-thumb");
   if (!player || !thumbs.length) return;
+
+  // Tell GTM the first time each teaser starts playing
+  const playedOnce = new Set();
+  player.addEventListener("play", () => {
+    const active = document.querySelector(".video-thumb.is-active strong");
+    const title = active ? active.textContent : "Teaser";
+    if (playedOnce.has(title)) return;
+    playedOnce.add(title);
+    casaTrack("video_play", { video_title: title });
+  });
 
   thumbs.forEach((thumb) => {
     thumb.addEventListener("click", () => {
@@ -533,7 +579,11 @@
     if (on) video.play().catch(() => {});
   }
 
-  toggle.addEventListener("click", () => setSound(video.muted));
+  toggle.addEventListener("click", () => {
+    const turningOn = video.muted;
+    setSound(turningOn);
+    if (turningOn) casaTrack("hero_sound_on", { video_title: "Hero video" });
+  });
 
   // Pause when the hero is off screen, resume when it comes back
   if ("IntersectionObserver" in window) {
@@ -640,6 +690,7 @@
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.success !== true) throw new Error(result.message || "Request failed");
 
+      casaTrack("form_submit", { form_name: "quick_enquiry", interested_in: config === "-" ? "not selected" : config });
       form.reset();
       showStatus("success", "Thank you, " + name.split(" ")[0] + "! Our team will call you shortly.");
     } catch (error) {
