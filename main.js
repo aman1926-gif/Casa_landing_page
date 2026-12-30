@@ -32,8 +32,8 @@ function casaTrack(eventName, params) {
      WEB3FORMS_KEY    optional – if added, enquiries are emailed
                       (via https://web3forms.com) instead of WhatsApp
      ----------------------------------------------------------- */
-  const WHATSAPP_NUMBER = "919800010055";
-  const SALES_PHONE     = "98000 10055";
+  const WHATSAPP_NUMBER = "919007724035";
+  const SALES_PHONE     = "90077 24035";
   const WEB3FORMS_KEY   = "f7c36e38-4b61-4cdc-b292-d997554840b0";
 
   const WEB3FORMS_URL = "https://api.web3forms.com/submit";
@@ -363,7 +363,7 @@ function casaTrack(eventName, params) {
   // Casa Dreamville Web3Forms key – leads go to the Casa inbox
   const BROCHURE_WEB3FORMS_KEY = "f7c36e38-4b61-4cdc-b292-d997554840b0";
   const BROCHURE_FILE = "casa-dreamville-brochure.pdf";
-  const SALES_PHONE = "98000 10055";
+  const SALES_PHONE = "90077 24035";
 
   const modal = document.getElementById("brochureModal");
   const form = document.getElementById("brochureForm");
@@ -606,7 +606,7 @@ function casaTrack(eventName, params) {
 
   // Casa Dreamville Web3Forms key – leads go to the Casa inbox
   const QUICK_WEB3FORMS_KEY = "f7c36e38-4b61-4cdc-b292-d997554840b0";
-  const SALES_PHONE = "98000 10055";
+  const SALES_PHONE = "90077 24035";
 
   const form = document.getElementById("quickForm");
   const statusBox = document.getElementById("quickStatus");

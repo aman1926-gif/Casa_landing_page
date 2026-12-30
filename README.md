@@ -56,8 +56,8 @@ Web3Forms key `f7c36e38-4b61-4cdc-b292-d997554840b0`, so every lead goes to the 
 Subjects: "quick enquiry", "brochure download" and "New Casa Dreamville enquiry".
 In `main.js` the key is set in `WEB3FORMS_KEY` (contact form), `BROCHURE_WEB3FORMS_KEY` and `QUICK_WEB3FORMS_KEY`.
 
-The WhatsApp buttons still open a chat with 98000 10055. If a different number is used, change
-`WHATSAPP_NUMBER` at the top of `main.js` and the two `wa.me/919800010055` links in `index.html`.
+The WhatsApp buttons still open a chat with 90077 24035. If a different number is used, change
+`WHATSAPP_NUMBER` at the top of `main.js` and the two `wa.me/919007724035` links in `index.html`.
 
 ## Brochure download
 
@@ -65,7 +65,7 @@ The "Download Brochure" buttons (in the hero and the contact section) open a sho
 name, phone, email and "Interested in". When it is sent, the details are emailed through
 Web3Forms (Casa key) and the brochure downloads.
 If the email can't be sent, the brochure does not download and the visitor is asked to try
-again or call 98000 10055.
+again or call 90077 24035.
 
 To send these leads to a different inbox, change `BROCHURE_WEB3FORMS_KEY` near the end of `main.js`.
 To swap the brochure, replace `casa-dreamville-brochure.pdf` with a new file of the same name.
